@@ -1,0 +1,13 @@
+{
+  "name": "upsc-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vercel-ready UPSC preparation planner with lightweight username/password sign-in.",
+  "scripts": {
+    "dev": "node scripts/local-server.js",
+    "start": "node scripts/local-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

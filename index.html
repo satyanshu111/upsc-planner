@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPSC Planner 2027</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader"></div>
+    <p>Opening planner...</p>
+  </div>
+
+  <section id="auth-screen" class="auth-screen hidden" aria-labelledby="auth-title">
+    <div class="auth-panel">
+      <div>
+        <p class="eyebrow">UPSC CSE 2027</p>
+        <h1 id="auth-title">Preparation Planner</h1>
+        <p class="auth-copy">Private access for your study group, with progress stored per signed-in user on this browser.</p>
+      </div>
+      <div class="auth-toggle" role="tablist" aria-label="Authentication mode">
+        <button id="show-login" class="auth-toggle-button active" type="button">Sign In</button>
+        <button id="show-signup" class="auth-toggle-button" type="button">Sign Up</button>
+      </div>
+      <form id="login-form" class="login-form">
+        <label>
+          Username
+          <input id="login-username" name="username" autocomplete="username" required>
+        </label>
+        <label>
+          Password
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary-button" type="submit">Sign In</button>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </form>
+      <form id="signup-form" class="login-form hidden">
+        <label>
+          Username
+          <input id="signup-username" name="username" autocomplete="username" required>
+        </label>
+        <label>
+          Password
+          <input id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="8">
+        </label>
+        <label>
+          Signup Code
+          <input id="signup-code" name="signupCode" autocomplete="one-time-code" required>
+        </label>
+        <button class="primary-button" type="submit">Create Account</button>
+        <p id="signup-error" class="form-error" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-block">
+        <p class="eyebrow">UPSC CSE 2027</p>
+        <h1>GS, Essay and Full Prep Planner</h1>
+      </div>
+      <div class="session-block">
+        <span id="user-label"></span>
+        <button id="logout-button" class="ghost-button" type="button">Logout</button>
+      </div>
+    </header>
+
+    <nav id="main-tabs" class="main-tabs" aria-label="Planner sections"></nav>
+    <main id="main-content" class="main-content"></main>
+  </div>
+
+  <input id="import-file" class="hidden" type="file" accept=".json,application/json">
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
